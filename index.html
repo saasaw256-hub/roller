@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101322" />
+  <title>Grand Line Rollers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">☠</span><div><strong>GRAND LINE</strong><small>ROLLERS</small></div></div>
+      <div class="wallet"><span>฿</span><strong id="berries">5,000</strong><small>BERRIES</small></div>
+      <button class="ghost" id="menuBtn">Main menu</button>
+    </header>
+
+    <main>
+      <section id="menuScreen" class="screen menu-screen">
+        <div class="hero"><p class="eyebrow">THE GRAND LINE AWAITS</p><h1>Build your ultimate<br><em>pirate collection.</em></h1><p>Roll legendary characters, grow your income, challenge the strongest, and protect your favourites in the vault.</p></div>
+        <div class="menu-actions">
+          <button class="primary big" id="newGameBtn">New game</button>
+          <button class="secondary big" id="loadMenuBtn">Load with save code</button>
+          <button class="secondary big hidden" id="returnGameBtn">Return to game</button>
+        </div>
+        <div class="save-panel hidden" id="menuLoadPanel"><label for="menuSaveCode">Paste your save code</label><div class="inline"><input id="menuSaveCode" maxlength="20000" placeholder="Paste save code here"/><button id="menuLoadBtn" class="primary">Load</button></div><p class="hint">Save codes are tied to this browser because this is a static GitHub Pages game.</p></div>
+      </section>
+
+      <section id="gameScreen" class="screen hidden">
+        <nav class="tabs">
+          <button class="tab active" data-tab="roll">Roll</button><button class="tab" data-tab="collection">Collection</button><button class="tab" data-tab="index">Index</button><button class="tab" data-tab="bosses">Bosses</button><button class="tab" data-tab="upgrades">Upgrades</button><button class="tab" data-tab="vault">Vault</button><button class="tab" data-tab="rebirth">Rebirth</button>
+        </nav>
+        <section id="tab-roll" class="tab-page">
+          <div class="stats-grid">
+            <div class="stat"><small>Income / sec</small><strong id="incomeStat">0</strong></div><div class="stat"><small>Luck multiplier</small><strong id="luckStat">1.00×</strong></div><div class="stat"><small>Storage</small><strong id="storageStat">0 / 20</strong></div><div class="stat"><small>Rebirths</small><strong id="rebirthStat">0</strong></div>
+          </div>
+          <div class="roll-layout">
+            <div class="panel roll-panel"><p class="eyebrow">CHARACTER SUMMON</p><h2>Roll for a pirate</h2><p class="muted">Each roll costs <b>1,000 berries</b>. Every tenth roll guarantees Epic or higher.</p>
+              <div class="roll-stage" id="rollStage"><div class="roll-orbit"></div><div class="roll-emblem">?</div><p>YOUR NEXT LEGEND</p></div>
+              <div class="roll-buttons"><button id="rollBtn" class="primary big">Roll · 1,000 ฿</button><button id="multiRollBtn" class="secondary hidden">Multi roll</button><button id="autoRollBtn" class="secondary hidden">Auto roll: OFF</button></div>
+              <p class="hint" id="pityText">Pity: 0 / 10 rolls toward guaranteed Epic+</p>
+              <div id="autoOptions" class="auto-options hidden"><b>Auto-sell up to rarity</b><div id="autoRarityChoices" class="rarity-choices"></div></div>
+            </div>
+            <div class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CREW</p><h2>Equipped earners</h2></div><span class="counter" id="equipCount">0 / 3</span></div><div id="earners" class="earner-list"><p class="empty">Equip characters from your collection to earn berries.</p></div><div class="divider"></div><div class="quick-actions"><button id="equipBestBtn" class="secondary">Equip best</button><button id="goCollectionBtn" class="ghost">Manage crew →</button></div></div>
+          </div>
+          <div class="panel event-panel"><div><p class="eyebrow">GRAND LINE EVENT</p><h3 id="eventTitle">Next luck event</h3><p class="muted" id="eventText">A random 2× or 5× luck event runs for 5 minutes every 2 hours.</p></div><div class="event-clock" id="eventClock">--:--</div></div>
+          <div class="panel"><div class="panel-heading"><div><p class="eyebrow">LATEST SUMMONS</p><h2>Recent rolls</h2></div></div><div id="recentRolls" class="recent-grid"><p class="empty">Your latest characters will appear here.</p></div></div>
+        </section>
+
+        <section id="tab-collection" class="tab-page hidden"><div class="section-heading"><div><p class="eyebrow">YOUR INVENTORY</p><h1>Collection</h1><p class="muted">Sell any character for 25% of its income. Select characters directly while multi-sell is active.</p></div><div class="toolbar"><button id="multiSellBtn" class="secondary">Multi sell: OFF</button><button id="sellSelectedBtn" class="danger hidden">Sell selected</button><button id="craftAllBtn" class="secondary">Multi craft</button><button id="equipBestCollectionBtn" class="primary">Equip best</button></div></div><div class="filter-row"><input id="collectionSearch" placeholder="Search characters…"/><select id="collectionSort"><option value="power">Power: highest</option><option value="income">Income: highest</option><option value="rarity">Rarity: highest</option><option value="name">Name: A–Z</option><option value="newest">Recently acquired</option></select></div><div id="collectionGrid" class="character-grid"></div></section>
+
+        <section id="tab-index" class="tab-page hidden"><div class="section-heading"><div><p class="eyebrow">DISCOVERY LOG</p><h1>Character index</h1><p class="muted">Earn a berry reward the first time you discover each character.</p></div><div class="index-reward">Index rewards <strong id="indexReward">0 ฿</strong></div></div><div class="filter-row"><input id="indexSearch" placeholder="Find a character…"/><select id="indexSort"><option value="power">Power: highest</option><option value="income">Income: highest</option><option value="rarity">Rarity: highest</option><option value="name">Name: A–Z</option></select><select id="indexRarity"><option value="all">All rarities</option></select></div><div id="indexGrid" class="character-grid"></div></section>
+
+        <section id="tab-bosses" class="tab-page hidden"><div class="section-heading"><div><p class="eyebrow">WORLD GOVERNMENT THREAT LIST</p><h1>Boss battles</h1><p class="muted">Defeat bosses to earn upgrade cards. Each boss has a five-minute cooldown.</p></div></div><div id="bossGrid" class="boss-grid"></div></section>
+
+        <section id="tab-upgrades" class="tab-page hidden"><div class="section-heading"><div><p class="eyebrow">POWER UP</p><h1>Upgrades</h1><p class="muted">Spend berries to improve your account, or apply rare boss cards to characters.</p></div></div><div id="upgradeShop" class="upgrade-grid"></div><div class="panel"><div class="panel-heading"><div><p class="eyebrow">BOSS REWARDS</p><h2>Upgrade cards</h2></div><span class="counter" id="cardCount">0 cards</span></div><div id="upgradeCards" class="card-inventory"></div></div></section>
+
+        <section id="tab-vault" class="tab-page hidden"><div class="section-heading"><div><p class="eyebrow">REBIRTH PROTECTION</p><h1>Character vault</h1><p class="muted">Characters stored here survive rebirth. Vault capacity starts at one slot.</p></div><span class="counter" id="vaultCount">0 / 1</span></div><div class="vault-layout"><div class="panel"><h2>Collection</h2><p class="muted">Choose a character to protect in your vault.</p><div id="vaultSource" class="compact-list"></div></div><div class="panel"><h2>Protected</h2><div id="vaultItems" class="compact-list"></div></div></div></section>
+
+        <section id="tab-rebirth" class="tab-page hidden"><div class="rebirth-card"><p class="eyebrow">START A NEW VOYAGE</p><h1>Rebirth</h1><div class="rebirth-number" id="rebirthNumber">REBIRTH 1</div><h2 id="rebirthCost">1,000,000 ฿</h2><p>Rebirth resets your berries, collection, upgrades, and progress. Characters stored in your vault are protected.</p><div class="rebirth-perk">✦ +25% permanent luck per rebirth ✦</div><button id="rebirthBtn" class="primary big">Rebirth now</button><p class="hint">Your next rebirth costs more than the previous one.</p></div></section>
+
+        <div class="bottom-actions"><button id="saveBtn" class="secondary">Save game</button><button id="tutorialBtn" class="ghost">Tutorial</button></div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+    <div id="tutorial" class="tutorial hidden"><div class="tutorial-card"><p class="eyebrow">CAPTAIN'S GUIDE</p><h2 id="tutorialTitle">Welcome to the Grand Line</h2><p id="tutorialBody"></p><div class="tutorial-controls"><button id="tutorialSkip" class="ghost">Skip tutorial</button><button id="tutorialNext" class="primary">Next</button></div></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
